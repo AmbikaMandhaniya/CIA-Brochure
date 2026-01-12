@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIA Certification - Global Internal Auditor Program</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003d7a;
+            --light-blue: #0066cc;
+            --accent-orange: #ff6b35;
+            --light-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 30px;
+            right: 50px;
+            font-size: 18px;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .cover-page {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cover-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cover-content .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cover-badge {
+            background: white;
+            color: var(--primary-blue);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-orange);
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            font-weight: 700;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-orange);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .timeline-month {
+            color: var(--accent-orange);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .exam-box {
+            background: var(--primary-blue);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .exam-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .exam-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .domain-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .domain-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .domain-list li:last-child {
+            border-bottom: none;
+        }
+
+        .percentage-badge {
+            background: var(--accent-orange);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            float: right;
+        }
+
+        .quote-box {
+            background: var(--light-gray);
+            border-left: 5px solid var(--accent-orange);
+            padding: 30px;
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .quote-author {
+            text-align: right;
+            margin-top: 15px;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .price-box {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .price-amount {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .inclusion-list {
+            text-align: left;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .inclusion-list li {
+            padding: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .btn-custom {
+            background: var(--accent-orange);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            background: #ff5722;
+            transform: scale(1.05);
+            color: white;
+        }
+
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .industry-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .growth-chart {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin: 40px 0;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+
+        .growth-bar {
+            text-align: center;
+            flex: 1;
+        }
+
+        .bar {
+            background: var(--light-blue);
+            margin: 10px;
+            border-radius: 5px 5px 0 0;
+            position: relative;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .bar-year {
+            margin-top: 10px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .primer-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 2px solid var(--light-gray);
+            transition: all 0.3s;
+        }
+
+        .primer-card:hover {
+            border-color: var(--accent-orange);
+        }
+
+        .primer-title {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .primer-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Page -->
+    <section class="page cover-page">
+        <div class="container">
+            <div class="cover-content text-center">
+                <div class="cover-badge">Virtual-Live • 10 Months</div>
+                <h1>Certified Internal<br>Auditor® (CIA®)</h1>
+                <p class="subtitle">CIA® is the only globally recognized certification<br>for internal auditors</p>
+                <h2 class="mt-5">CIA® Prep Program & Exam Support</h2>
+                <h3 class="mt-3">Global Internal Auditor Program (GIAP)</h3>
+                <p class="mt-4" style="font-size: 1.1rem;">International Knowledge Partners</p>
+                <div class="mt-5 p-4" style="background: rgba(255,255,255,0.1); border-radius: 10px; max-width: 600px; margin: 0 auto;">
+                    <p style="font-size: 1.2rem; margin: 0;">Being a CIA® means you can confidently perform any audit, for anyone, anywhere around the world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About CIA & IIA Page -->
+    <section class="page" style="background: var(--light-gray);">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="section-title">About CIA®</h2>
+                    <div class="info-card">
+                        <p class="lead">With constant changes in the corporate tax regime, legislation, mergers, and compliance, internal auditors are in greater demand than ever.</p>
+                        
+                        <h4 class="mt-4 mb-3" style="color: var(--primary-blue); font-weight: 700;">Certified Fact:</h4>
+                        <p>With 50 years of history as the only globally recognized certification for internal auditors, the Certified Internal Auditor (CIA) designation proves that you:</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">✓</div>
+                                    <div>Possess current knowledge of The IIA's International Professional Practices Framework (IPPF) and demonstrate appropriate use</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">✓</div>
+                                    <div>Are able to perform an audit engagement in conformance with the International Standards for the Professional Practice of Internal Auditing</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">✓</div>
+                                    <div>Understand organizational governance and can apply tools and techniques to evaluate risks and controls</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">✓</div>
+                                    <div>Can apply the business, IT, and management acumen needed for internal auditing</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title mt-5">About IIA</h2>
+                    <div class="info-card">
+                        <p>The Institute of Internal Auditors (IIA), established in 1941, is the internal audit profession's globally recognized advocate, educator, standard setter, and certifying body. The Certified Internal Auditor® (CIA®) designation, offered by The IIA since 1974, is the only globally recognized certification for internal auditors.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-3">
+                                <div class="stat-box">
+                                    <span class="stat-number">80+</span>
+                                    <span class="stat-label">Years of<br>Existence</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-box">
+                                    <span class="stat-number">2,43,000+</span>
+                                    <span class="stat-label">IIA Members</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-box">
+                                    <span class="stat-number">2,00,000+</span>
+                                    <span class="stat-label">Certified<br>Internal Auditors</span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-box">
+                                    <span class="stat-number">170+</span>
+                                    <span class="stat-label">Countries</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3">
+                            <strong style="color: var(--primary-blue);">Globally Recognized and Relevant</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">02</div>
+    </section>
+
+    <!-- Why Become Certified & Eligibility Page -->
+    <section class="page">
+        <div class="container">
+            <h2 class="section-title">Why Become Certified?</h2>
+            <div class="info-card">
+                <p class="lead">Becoming a Certified Internal Auditor® (CIA®) is the optimum way to communicate knowledge, skills, and competencies to effectively carry out professional responsibilities for any internal audit, anywhere in the world.</p>
+                
+                <h4 class="mt-4 mb-3" style="color: var(--primary-blue);">In the simplest terms...</h4>
+                <p style="font-weight: 600;">Internal auditors seek the Certified Internal Auditor (CIA®) certification to:</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">★</div>
+                            <div>Enhance credibility and respect</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">★</div>
+                            <div>Sharpen skills and proficiencies*</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">★</div>
+                            <div>Increase advancement and earning potential*</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">★</div>
+                            <div>Demonstrate understanding and commitment</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-4" style="background: #e3f2fd; border: none;">
+                    <strong>According to the IIA's Internal Audit Compensation study 2017</strong> (based on U.S. responses), individuals holding the CIA Certification earn <strong>51% more</strong> than those without the certification*.
+                </div>
+                <p class="text-muted"><small>*According to The IIA's 2017 Internal Audit Compensation Study (based on U.S. responses)</small></p>
+            </div>
+
+            <h2 class="section-title mt-5">Eligibility</h2>
+            <div class="info-card">
+                <h5 style="color: var(--primary-blue); font-weight: 700;">Educational Requirements</h5>
+                <table class="table table-bordered mt-3">
+                    <thead style="background: var(--primary-blue); color: white;">
+                        <tr>
+                            <th>Education</th>
+                            <th>Work Experience</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bachelor's Degree (or equivalent)</td>
+                            <td>2 Years of internal audit experience (or equivalent)</td>
+                        </tr>
+                        <tr>
+                            <td>Master's degree (or equivalent)</td>
+                            <td>1 Year of internal audit experience (or equivalent)</td>
+                        </tr>
+                        <tr>
+                            <td>5 Years of internal audit experience (or equivalent)</td>
+                            <td>No Additional Experience Requirement</td>
+                        </tr>
+                        <tr>
+                            <td>Active Internal Audit Practitioner Designation Holder</td>
+                            <td>5 Years of Internal Audit Experience (or equivalent)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="mt-3"><strong>Students can take CIA exams while pursuing college studies</strong></p>
+                <p class="text-muted">CAs and CA-first attempt candidates seeking Professional Credibility and Global Career Opportunities can apply.</p>
+                
+                <div class="mt-4 p-3" style="background: var(--light-blue); color: white; border-radius: 10px;">
+                    <strong>Contact NSE Academy to Know More:</strong> 8655647412 | pratikshak@nse.co.in
+                </div>
+                
+                <p class="text-muted mt-3"><small>*Disclaimer: The information is sought from IIA website and is provided on an "as is" basis. IIA is the owner of information and reserves all rights pertaining to it. For details, refer to the IIA website - https://www.theiia.org/en/certifications/cia/</small></p>
+            </div>
+        </div>
+        <div class="page-number">03</div>
+    </section>
+
+    <!-- CIA Growth & Industries Page -->
+    <section class="page" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">CIA Growth Trend</h2>
+            <div class="info-card">
+                <div class="growth-chart">
+                    <div class="growth-bar">
+                        <div class="bar" style="height: 50px;">
+                            <span class="bar-value">8,037</span>
+                        </div>
+                        <div class="bar-year">1947</div>
+                    </div>
+                    <div class="growth-bar">
+                        <div class="bar" style="height: 100px;">
+                            <span class="bar-value">17,276</span>
+                        </div>
+                        <div class="bar-year">1990</div>
+                    </div>
+                    <div class="growth-bar">
+                        <div class="bar" style="height: 150px;">
+                            <span class="bar-value">32,143</span>
+                        </div>
+                        <div class="bar-year">2000</div>
+                    </div>
+                    <div class="growth-bar">
+                        <div class="bar" style="height: 250px;">
+                            <span class="bar-value">98,552</span>
+                        </div>
+                        <div class="bar-year">2010</div>
+                    </div>
+                    <div class="growth-bar">
+                        <div class="bar" style="height: 320px;">
+                            <span class="bar-value">1,63,700</span>
+                        </div>
+                        <div class="bar-year">2019</div>
+                    </div>
+                    <div class="growth-bar">
+                        <div class="bar" style="height: 350px;">
+                            <span class="bar-value">1,85,000</span>
+                        </div>
+                        <div class="bar-year">2023</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title mt-5">CIAs Add Value Across All Industries</h2>
+            <div class="industry-grid">
+                <div class="industry-item">Professional & Technical Services</div>
+                <div class="industry-item">Finance & Insurance</div>
+                <div class="industry-item">Educational Services</div>
+                <div class="industry-item">Mining, Quarrying and Oil and Gas Extraction</div>
+                <div class="industry-item">Manufacturing</div>
+                <div class="industry-item">E-commerce, Real Estate and Construction</div>
+                <div class="industry-item">Utilities</div>
+                <div class="industry-item">Information Technology</div>
+                <div class="industry-item">Healthcare and Social Assistance</div>
+                <div class="industry-item">Public Administration</div>
+            </div>
+        </div>
+        <div class="page-number">04</div>
+    </section>
+
+    <!-- How to Get Certified & GIAP Page -->
+    <section class="page">
+        <div class="container">
+            <h2 class="section-title">How to get Certified?</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-card" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
+                        <h4 style="color: var(--primary-blue); font-weight: 700;">Market Analysis</h4>
+                        <p class="mt-3">The global Internal Audit Service market was valued at <strong>US$ 33,070 million in 2023</strong> and is anticipated to reach <strong>US$ 51,480 million by 2030</strong>, witnessing a CAGR of <strong>6.5%</strong> during the forecast period 2024-2030.</p>
+                        <p class="text-muted"><small>Source: https://www.linkedin.com/pulse/internal-auditservice-market-2024-growth-trends-t6vpe/</small></p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <h4 style="color: var(--primary-blue); font-weight: 700;">Global Internal Auditor Program (GIAP)</h4>
+                        <h5 style="color: var(--accent-orange);">Preparatory Program for CIA®</h5>
+                        <p class="mt-3">GIAP, designed by NSE Academy in collaboration with IIA India, is a learning pathway and prepares participants for the Certified Internal Auditors (CIA®) certification exams. The GIAP begins with certificate courses aimed at enhancing your skillset and complimenting your journey towards becoming a CIA®.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card mt-4">
+                <p>The program is delivered by experienced professionals who are practitioners and CIAs themselves. The virtual live sessions equip participants with the necessary auditing skills from basic to advanced levels and practical application knowledge, ensuring you are well-prepared for the journey as a CIA®.</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="text-center p-3" style="background: var(--light-gray); border-radius: 10px;">
+                            <strong style="color: var(--primary-blue);">Live-Online Weekend Batch</strong>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3" style="background: var(--light-gray); border-radius: 10px;">
+                            <strong style="color: var(--primary-blue);">100+ Hours of Interactive Session</strong>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3" style="background: var(--light-gray); border-radius: 10px;">
+                            <strong style="color: var(--primary-blue);">Coaching by qualified CIA</strong>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center p-3" style="background: var(--light-gray); border-radius: 10px;">
+                            <strong style="color: var(--primary-blue);">GLEIM preparatory material</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">05</div>
+    </section>
+
+    <!-- Program Schedule & Structure Page -->
+    <section class="page" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">Program Schedule & Structure</h2>
+            
+            <div class="quote-box">
+                "My CIA sets me apart from my peers and shows that I can make a difference."
+                <div class="quote-author">- Ahmed Bassiouni, CIA, QIAL<br>United Arab Emirates | CIA Since 2009</div>
+            </div>
+
+            <div class="info-card">
+                <h4 style="color: var(--primary-blue); font-weight: 700; text-align: center; margin-bottom: 30px;">Schedule</h4>
+                <h5 class="text-center mb-4">Total Duration: 10 Months</h5>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-month">Month 1 - 4</div>
+                        <h5 style="color: var(--primary-blue);">Primers + CIA Part 1</h5>
+                        <p>(Essentials of Internal Auditing)</p>
+                        <div class="mt-3 p-3" style="background: var(--light-gray); border-radius: 5px;">
+                            <strong>Part 1 Exam</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-month">Month 4 - 7</div>
+                        <h5 style="color: var(--primary-blue);">CIA Part 2</h5>
+                        <p>(Practice of Internal Auditing)</p>
+                        <div class="mt-3 p-3" style="background: var(--light-gray); border-radius: 5px;">
+                            <strong>Part 2 Exam</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-month">Month 7 - 10</div>
+                        <h5 style="color: var(--primary-blue);">CIA Part 3</h5>
+                        <p>(Business Knowledge of Internal Auditing)</p>
+                        <div class="mt-3 p-3" style="background: var(--light-gray); border-radius: 5px;">
+                            <strong>Part 3 Exam</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 p-4" style="background: var(--primary-blue); color: white; border-radius: 10px;">
+                    <h5>Participants Guided to appear for CIA Certification</h5>
+                    <p class="mb-0">Sessions: On Weekends</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">06</div>
+    </section>
+
+    <!-- NSE Academy Advantage & Ideal For Page -->
+    <section class="page">
+        <div class="container">
+            <h2 class="section-title">NSE Academy Advantage</h2>
+            <div class="info-card">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">✓ 10 Additional Certificate Courses in upcoming topics for internal audit</li>
+                            <li class="mb-3">✓ IT Risk and Governance by AICPA & CIMA</li>
+                            <li class="mb-3">✓ Gen AI for Accounting & Auditing by NSE Academy</li>
+                            <li class="mb-3">✓ Essential Workplace Skills - Bootcamp in MS Excel by Grant Thornton and Behavioural Skills courses</li>
+                            <li class="mb-3">✓ Joint Certificate of Completion for each additional course</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">✓ Program Council for program advocacy, internal auditor career path</li>
+                            <li class="mb-3">✓ Master Class from Industry Veterans</li>
+                            <li class="mb-3">✓ Exam Drill</li>
+                            <li class="mb-3">✓ 1 Year Access to recorded sessions</li>
+                            <li class="mb-3">✓ All Inclusive Package (Includes IIA Exam and IIA India Membership fee)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-4" style="background: var(--light-blue); color: white; border-radius: 10px;">
+                    <h5 class="text-center">Exam Drill</h5>
+                    <p class="text-center mb-0">Experience what it's like to sit for CIA® Exam.<br>Take CIA® mock exam drill at one of our test centres across India.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title mt-5">Ideal For</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">• Internal Auditor</li>
+                            <li class="mb-2">• Financial Analyst</li>
+                            <li class="mb-2">• Financial Risk Manager</li>
+                            <li class="mb-2">• Company Secretary</li>
+                            <li class="mb-2">• Chartered Accountant</li>
+                            <li class="mb-2">• Cost Accountant</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">• Chief Audit Executive (CAE)</li>
+                            <li class="mb-2">• Chief Financial Controller</li>
+                            <li class="mb-2">• Chief Financial Officer (CFO)</li>
+                            <li class="mb-2">• Independent Consultants</li>
+                            <li class="mb-2">• PG Students</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">07</div>
+    </section>
+
+    <!-- GIAP Curriculum - Primers Page -->
+    <section class="page" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">GIAP Curriculum</h2>
+            <h3 style="color: var(--accent-orange); font-weight: 700; margin-bottom: 30px;">Primers</h3>
+            <p class="lead mb-4">The certificate course offers insights into the fundamentals of internal auditing, equipping participants with knowledge to understand effective audits within organizations.</p>
+
+            <div class="primer-card">
+                <div class="primer-title">Internal Audit</div>
+                <div class="primer-meta">Duration: 3 Hours | Certificate by: KPMG & NSE Academy</div>
+            </div>
+
+            <div class="primer-card">
+                <div class="primer-title">Gen AI for Audit and Accounting</div>
+                <div class="primer-meta">Duration: 2 Hours | Certificate by: NSE Academy</div>
+                <p class="mb-0">In this module, we will focus on how Gen AI can be leveraged in the areas of Planning, Field Work and Reporting of internal auditors. Additionally, how GenAI tools, such as Chat GPT, Copilot, and Vic.ai. can be used to enhance the work effectiveness of accountants and auditors.</p>
+            </div>
+
+            <div class="primer-card">
+                <div class="primer-title">IT Risks, Governance, and Control</div>
+                <div class="primer-meta">Duration: 2.25 Hours | Certificate by: AICPA & CIMA & NSE Academy</div>
+                <p class="mb-0">In this module, we will focus on how Gen AI can be leveraged in the areas of Planning, Field Work and Reporting of internal auditors. Additionally, how GenAI tools, such as Chat GPT, Copilot, and Vic.ai. can be used to enhance the work effectiveness of accountants and auditors.</p>
+            </div>
+
+            <div class="primer-card">
+                <div class="primer-title">MS Excel Bootcamp</div>
+                <div class="primer-meta">Duration: 8 Hours | Certificate by: Grant Thornton & NSE Academy</div>
+                <p class="mb-0">Microsoft Excel has become an integral data processing and analysing tool for making critical business decisions.</p>
+            </div>
+
+            <div class="primer-card">
+                <div class="primer-title">Behavioural Skills</div>
+                <div class="primer-meta">Duration: 0.5 Hours | Certificate by: NSE Academy</div>
+                <p class="mb-0">Problem Solving | Communication | Professional Attitude | Customer Handling | Design Thinking | Business Awareness</p>
+                <p class="mt-2 mb-0"><em>Behavioural Skills certificate courses aimed at enhancing your skill set and complimenting your journey towards becoming a CIA®.</em></p>
+            </div>
+        </div>
+        <div class="page-number">08</div>
+    </section>
+
+    <!-- Curriculum & Examination Details Page -->
+    <section class="page">
+        <div class="container">
+            <h2 class="section-title">CIA® Curriculum & Examination Details</h2>
+
+            <div class="exam-box mb-4">
+                <div class="exam-title">PART 1: Essentials of Internal Auditing</div>
+                <div class="exam-details">
+                    <span>125 MCQs</span>
+                    <span>2.5 Hours</span>
+                </div>
+                <div class="mt-3">
+                    <strong>Content By Domain:</strong>
+                    <ul class="domain-list mt-2">
+                        <li>Foundation of Internal Auditing <span class="percentage-badge">35%</span></li>
+                        <li>Governance, Risk Management & Control <span class="percentage-badge">25%</span></li>
+                        <li>Fraud Risks <span class="percentage-badge">20%</span></li>
+                        <li>Independence & Objectivity <span class="percentage-badge">20%</span></li>
+                        <li>Proficiency and Due Professional Care</li>
+                        <li>Quality Assurance and Improvement program</li>
+                    </ul>
+                </div>
+                <div class="mt-3">
+                    <strong>Cognitive Levels:</strong> 6 Domains break down into 30 testable topics
+                    <br>14 Basic Topics | 16 Proficient Topics
+                </div>
+            </div>
+
+            <div class="exam-box mb-4">
+                <div class="exam-title">PART 2: Practice of Internal Auditing</div>
+                <div class="exam-details">
+                    <span>100 MCQs</span>
+                    <span>2 Hours</span>
+                </div>
+                <div class="mt-3">
+                    <strong>Content By Domain:</strong>
+                    <ul class="domain-list mt-2">
+                        <li>Managing the Internal Audit Activity <span class="percentage-badge">35%</span></li>
+                        <li>Planning the Engagement <span class="percentage-badge">25%</span></li>
+                        <li>Performing the Engagement <span class="percentage-badge">20%</span></li>
+                        <li>Communicating Engagement Results and Monitoring Progress <span class="percentage-badge">20%</span></li>
+                    </ul>
+                </div>
+                <div class="mt-3">
+                    <strong>Cognitive Levels:</strong> 4 Domains break down into 35 testable topics
+                    <br>32 Basic Topics | 3 Proficient Topics
+                </div>
+            </div>
+
+            <div class="exam-box">
+                <div class="exam-title">PART 3: Business Knowledge for Internal Auditing</div>
+                <div class="exam-details">
+                    <span>100 MCQs</span>
+                    <span>2 Hours</span>
+                </div>
+                <div class="mt-3">
+                    <strong>Content By Domain:</strong>
+                    <ul class="domain-list mt-2">
+                        <li>Business Acumen <span class="percentage-badge">35%</span></li>
+                        <li>Information Security <span class="percentage-badge">18%</span></li>
+                        <li>Information Technology <span class="percentage-badge">15%</span></li>
+                        <li>Financial Management <span class="percentage-badge">15%</span></li>
+                    </ul>
+                </div>
+                <div class="mt-3">
+                    <strong>Cognitive Levels:</strong> 4 Domains break down into 35 testable topics
+                    <br>32 Basic Topics | 3 Proficient Topics
+                </div>
+            </div>
+        </div>
+        <div class="page-number">09</div>
+    </section>
+
+    <!-- Passing Score Page -->
+    <section class="page" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">Passing Score</h2>
+            <div class="info-card text-center">
+                <p class="lead">IIA has set the scaled passing score at 600, which corresponds to the minimum level of knowledge deemed acceptable for new CIAs.</p>
+                
+                <div class="row mt-5 mb-4">
+                    <div class="col-md-4">
+                        <div class="stat-box" style="background: #ffebee;">
+                            <span class="stat-number" style="color: #c62828;">250</span>
+                            <span class="stat-label">Minimum Points</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-box" style="background: #e8f5e9;">
+                            <span class="stat-number" style="color: #2e7d32;">600</span>
+                            <span class="stat-label">Passing Score</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-box" style="background: #e3f2fd;">
+                            <span class="stat-number" style="color: var(--primary-blue);">750</span>
+                            <span class="stat-label">Maximum Points</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-4">
+                    <h5 style="color: var(--primary-blue); font-weight: 700;">3 YEARS TO COMPLETE THE PAPERS & CERTIFICATION PROCESS*</h5>
+                    <p class="mb-0"><small>*As per IIA. IIA is the final decision body for all matters related to certification.</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-number">10</div>
+    </section>
+
+    <!-- Program Fee Page -->
+    <section class="page">
+        <div class="container">
+            <h2 class="section-title">Program Fee</h2>
+            
+            <div class="price-box">
+                <h3>Investment in Your Future</h3>
+                <div class="price-amount">INR 1,45,000</div>
+                <p style="font-size: 1.2rem;">PLUS GST</p>
+
+                <h4 class="mt-5 mb-4">Fee Inclusions</h4>
+                <ul class="inclusion-list">
+                    <li>✓ 100+ Hours of Virtual Live Instructor Led Sessions</li>
+                    <li>✓ GLEIM Content, Test Bank, Simulated Exams and Study Planner</li>
+                    <li>✓ IIA India Membership & Entrance Fee</li>
+                    <li>✓ Exam Application Fee</li>
+                    <li>✓ Examination Fee for Part 1, 2 & 3</li>
+                </ul>
+
+                <div class="mt-5">
+                    <p><strong>For more details on the IIA Membership Fee and Exam Fee:</strong></p>
+                    <a href="https://www.iiaindia.co/GlobalCertification/CertifiedInternalAuditor" class="btn btn-light btn-lg mb-2" target="_blank">IIA India - CIA Certification</a>
+                    <br>
+                    <p class="mt-3"><strong>To know about IIA Membership Benefits:</strong></p>
+                    <a href="https://www.theiia.org/en/membership/member-benefits/" class="btn btn-light btn-lg" target="_blank">IIA Membership Benefits</a>
+                </div>
+            </div>
+
+            <div class="quote-box mt-5">
+                "My CIA proves that I can perform a quality internal audit anywhere in the world, in accordance with the Standards."
+                <div class="quote-author">- N.G. Shankar, CIA<br>India | CIA Since 2002 | Independent Director<br>Chaitanya India Fin Credit Pvt Ltd</div>
+            </div>
+        </div>
+        <div class="page-number">11</div>
+    </section>
+
+    <!-- About NSE Academy Page -->
+    <section class="page" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">About NSE Academy</h2>
+            <div class="info-card">
+                <p class="lead">NSE Academy Ltd. is a wholly owned subsidiary of the National Stock Exchange of India Ltd. (NSEIL). NSE Academy enables the next generation of BFSI and FinTech professionals with industry-aligned skills through capacity-building programs and certification courses, powered by an online examination and certification system.</p>
+                
+                <p>The courses are researched and carefully crafted with inputs from industry professionals. NSE Academy works closely with reputed universities and institutions across India in building a competent workforce for the future of BFSI and FinTech.</p>
+                
+                <p>NSE Academy also promotes financial literacy as an essential life skill among youngsters - a contribution towards financial inclusion and wellbeing.</p>
+            </div>
+
+            <h3 class="mt-5 mb-4" style="color: var(--primary-blue); font-weight: 700;">Disclaimer</h3>
+            <div class="info-card">
+                <p><small>The information in this document can be used only by NSE Academy Ltd. It may not be reproduced in whole, or in part, nor may any of the information contained therein be disclosed without the prior consent of the authorized representatives of "NSE Academy Ltd." except within the organization.</small></p>
+                
+                <p><small>Any form of reproduction, dissemination, copying, disclosure, modification, distribution and or publication of this material is strictly prohibited.</small></p>
+                
+                <p><small>The International Certificates are administered by the respective credentialing bodies viz., IIA, AICPA & CIMA and GT. The participants need to complete certificate criteria to be eligible for the certificate.</small></p>
+                
+                <p><small>IIA Membership is governed and provided by IIA.</small></p>
+                
+                <p><small>The Course Content/Outline mentioned herein is indicative and may be modified by NSE Academy in the best interest of the participants.</small></p>
+                
+                <p class="mb-0"><small>Fees paid is non-refundable and non-transferable.</small></p>
+            </div>
+        </div>
+        <div class="page-number">12</div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all info cards and timeline items
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.info-card, .timeline-item, .stat-box, .industry-item, .primer-card, .exam-box');
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Scroll to top button
+        const scrollBtn = document.createElement('button');
+        scrollBtn.innerHTML = '↑';
+        scrollBtn.className = 'scroll-to-top';
+        scrollBtn.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        `;
+        document.body.appendChild(scrollBtn);
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollBtn.style.opacity = '1';
+            } else {
+                scrollBtn.style.opacity = '0';
+            }
+        });
+
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        scrollBtn.addEventListener('mouseenter', () => {
+            scrollBtn.style.transform = 'scale(1.1)';
+        });
+
+        scrollBtn.addEventListener('mouseleave', () => {
+            scrollBtn.style.transform = 'scale(1)';
+        });
+
+        // Counter animation for statistics
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 20);
+        };
+
+        // Observe stat numbers for counter animation
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const text = entry.target.textContent.replace(/[^0-9]/g, '');
+                    const number = parseInt(text);
+                    if (!isNaN(number)) {
+                        entry.target.textContent = '0';
+                        animateCounter(entry.target, number);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                statObserver.observe(stat);
+            });
+        });
+    </script>
+</body>
+</html>
